@@ -55,3 +55,45 @@ FROM OCCUPANT
 JOIN RESERVER r ON idO = idO
 GROUP BY idO, nom
 HAVING COUNT(DISTINCT nomSalle) = (SELECT COUNT(*) FROM SALLE);
+
+
+delimiter |
+create or replace procedure afficherQ5c() 
+begin
+    declare res varchar(500) default '';
+    declare nomE varchar(42);
+    declare codeE int;
+    declare departementE varchar(42);
+    declare deptPrec varchar(42);
+    declare nbE int;
+    declare fini boolean default false;
+    declare lesEntrepots cursor for
+        select nom,code,departement
+        from ENTREPOT 
+        order by departement; 
+    declare continue handler for not found set fini = true;
+    open lesEntrepots;
+    set deptPrec ='';
+    set nbE = 0;
+    while not fini do 
+        fetch lesEntrepots into nomE,codeE,departementE;
+
+        if not fini then
+            if (deptPrec !='' and deptPrec!=departementE) then
+             set res = concat(res, '****** il y a', nbE, 'entrepots');
+             set nbE =0;
+            end if;
+            set deptPrec = departementE;
+            set nbE = nbE +1;
+            set res = concat(res,'entrepot code', codeE, 'nom', nomE,'dans',departementE)
+        end if;
+    end while;
+    close lesEntrepots;
+    if nbE != 0 then
+        set res = concat(res, '***** il y a', nbE,'entrepots dans', departementE)
+    end if;
+    select res;
+end |
+delimiter ; 
+
+call afficherQ5c();
