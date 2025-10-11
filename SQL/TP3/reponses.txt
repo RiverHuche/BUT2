@@ -1,0 +1,110 @@
+index c'est en + d'une BD, en complément de cette dernière.
+attributs indexés = Clé K.
+
+Index dense : Toutes les cl´es de recherche sont pr´esentes dans
+l’index (Volumineux)
+
+Index non dense : Acces au block (via la structure d’index)
+puis s´equentiel dans le block (petit). Utilisable lorsque les
+donn´ees sont fixes et triees par rapport a l’attribut indexe.  (sans mettre
+toutes les valeurs, soit un sous-ensemble)  triées!
+
+block = comportent des tuples de données.
+
+1: oui pour Code car c'est un attribut trié
+Non pour nom car c'est pas trié,
+Non pour non car c'est pas trié
+
+question 2 :  
+
+block [1-5] 
+
+(1, Orleans  nord, Loiret) ,          5 valeurs choisies : 1,7,9,13,14 = liste index-non dense
+(2, Orleans-sud,Loiret ) ,
+(3, Bourges, Cher ) ,
+(4, Centre, Cher ) ,
+
+(5, Aubigny, Cher)  
+(6 , Saint-Amand’ ,’Cher’) ,
+(7 , ’ Vierzon ’ , ’Cher’) ,
+(8 , ’La-Ferte ’ , ’Loiret’) ,
+
+(9 , ’Centre’, ’Loir-et-Cher’) ,
+(10 , ’ Blois ’ , ’Loir-et-Cher ’) ,
+(11 , ’ Salbris, ’ Loir - et - Cher ’) ,
+(12 , ’Vend~A´me' , ’ Loir - et - Cher ’) ,
+
+(13 , ’Saran’ , ’ Loiret ’) ,
+(14 , ’Lamotte-Beuvron ’ , ’ Loir - et - Cher ’) ,
+(15 , ’ Sancerre ’ , ’ Cher ’) 
+
+
+3- la recherche ne marchera pas car on choisi le block de la valeur de l'index non dense.
+
+4- fonctionne systématiquement car elle parcours qu'un seul tuple, valeurs choisies : 1->15, code = 5 va directement trouver 5 dans l'index dense
+5- non car l'index n'est pas sur l'attribut département
+6-
+
+
+['Loiret]          -> (1, Orleans  nord, Loiret)
+                      (2, Orleans-sud,Loiret)
+                      (8 , ’La-Ferte ’ , ’Loiret’)
+
+
+['Cher']   ->       (3, Bourges, Cher ) ,
+                    (4, Centre, Cher ) ,
+                    (5, Aubigny, Cher)  
+                    (6 , Saint-Amand’ ,’Cher’) ,
+                    (7 , ’ Vierzon ’ , ’Cher’) ,
+
+
+['Loir-et-cher']  ->  (9 , ’Centre’, ’Loir-et-Cher’) ,
+                      (10 , ’ Blois ’ , ’Loir-et-Cher ’) ,
+                      (11 , ’ Salbris, ’ Loir - et - Cher ’) ,
+                      (12 , ’VendA´me' , ’ Loir - et - Cher ’) ,
+                      (13 , ’Saran’ , ’ Loiret ’) ,
+                      (14 , ’Lamotte-Beuvron ’ , ’ Loir - et - Cher ’)
+
+
+7- index nom et département,
+
+index dense : 
+
+(Orleans  nord, Loiret)
+(Orleans-sud,Loiret ) ,
+(Bourges, Cher ) ,
+(Centre, Cher ) ,
+(Aubigny, Cher)  
+(Saint-Amand’ ,’Cher’) ,
+(Vierzon ’ , ’Cher’) ,
+(La-Ferte ’ , ’Loiret’) ,
+(Centre’, ’Loir-et-Cher’) ,
+(Blois ’ , ’Loir-et-Cher ’) ,
+(Salbris, ’ Loir - et - Cher ’) ,
+(Vend~A´me' , ’ Loir - et - Cher ’) ,
+(Saran’ , ’ Loiret ’) ,
+(Lamotte-Beuvron ’ , ’ Loir - et - Cher ’) ,
+(Sancerre ’ , ’ Cher ’) 
+
+8 :
+pour un qui marche sur les duex on fait un index dense : (Département,nom) dans cet ordre la.
+
+
+Exercice 2-
+
+BTree
+    .paramétré par une valeur K : le nombre de valeurs max à chaque noeud
+    .chaque noeud à K+1 fils
+    .
+
+2. sur tous les attributs.
+3.
+
+créer un index :
+
+create index indint on ENTREPOT(code);
+show index from ENTREPOT;
+
+explain select * FROM ENTREPOT where code = 3;
+avec cette requete, rows est passé à 1 donc on a lu qu'une ligne grâce à l'index.
+

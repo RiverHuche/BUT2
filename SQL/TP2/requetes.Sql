@@ -135,7 +135,6 @@ call afficherQ5();
 
 
 
-
 delimiter |
 create or replace procedure afficherQ5c() 
 begin
@@ -176,4 +175,19 @@ end |
 delimiter ; 
 
 call afficherQ5c();
+
+
+
+delimiter |
+create or replace function majArticle(refA INT, nomA VARCHAR(42), prixA DECIMAL(6,2)) returns INT
+begin 
+    declare refMax int;
+    declare refExiste int;
+    select reference into refExiste from ARTICLE
+    where reference=refA;
+    if refExiste is not NULL then
+        update ARTICLE set prix=prixA where reference = refA;
+        return refA;
+    else
+        set 
 

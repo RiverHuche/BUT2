@@ -26,8 +26,21 @@ CREATE TABLE STOCKER (
   PRIMARY KEY (reference, code)
 ) ;
 
+
+
+CREATE TABLE HISTORIQUE (
+  heure timestamp,
+  action varchar(15),
+  reference int(9),
+  code int(9),
+  quantite int(5),
+  primary key (heure, code, reference)
+) 
+
 ALTER TABLE STOCKER ADD FOREIGN KEY (code) REFERENCES ENTREPOT (code);
 ALTER TABLE STOCKER ADD FOREIGN KEY (reference) REFERENCES ARTICLE (reference);
+ALTER TABLE HISTORIQUE ADD FOREIGN KEY (reference) REFERENCES ARTICLE (reference);
+ALTER TABLE HISTORIQUE ADD FOREIGN KEY (code) REFERENCES ENTREPOT (code)
 
 insert into ARTICLE values(1, 'Chaise', 49),
                           (2, 'Table', 110), 
