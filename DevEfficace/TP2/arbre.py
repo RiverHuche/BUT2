@@ -76,7 +76,19 @@ class Arbre:
     def __repr__(self):
         repr_enfants = ",".join(("%r" % e) for e in self.enfants())
         return "%r<%s>" % (self.etiquette(), repr_enfants)
+    
+    def trouver0(a):
+        if a.etiquette == 0 :
+            return []
+        if a.enfants().etiquette() == 0:
+            return a.etiquette()
+        else :
+            return 
 
+
+def heritier(pers, date):
+    for personne in pers.enfants():
+        if personne
 
 
 a1 = Arbre("a1",[])
